@@ -53,11 +53,10 @@ def main():
                           f"<title>Una piñata de Navidad para {n}</title>")
         html = reemplazar(html, 'content="Una piñata de Navidad para ti"',
                           f'content="Una piñata de Navidad para {n}"')
-        html = reemplazar(html, "<p>¡Hola! Esto es lo que traía adentro para ti.</p>",
-                          f"<p>¡Hola, {n}! Esto es lo que traía adentro para ti.</p>")
+        html = reemplazar(html, "<p>Hola, te tengo", f"<p>Hola, {n}, te tengo")
         if mensaje:
-            html = reemplazar(html, "<p>¡Feliz Navidad y feliz 2027!</p>",
-                              f"<p>{escape(mensaje)}</p>\n      <p>¡Feliz Navidad y feliz 2027!</p>")
+            html = reemplazar(html, "<p>Te mando un abrazo navideño.</p>",
+                              f"<p>{escape(mensaje)}</p>\n      <p>Te mando un abrazo navideño.</p>")
         destino = RAIZ / carpeta / "index.html"
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(html, encoding="utf-8")

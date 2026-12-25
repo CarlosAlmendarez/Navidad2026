@@ -33,6 +33,10 @@ CARTAS = [
     ("eder", "Eder", "Amigo, eres lo más chingón de la comedia. Mis respetos para tu arte, y espero que la sigas rompiendo. De verdad eres el mejor, Eder; gracias por tu amistad y por seguir por acá."),
     ("dani", "Dani", ""),
     ("nath", "Nath", ""),
+    ("mi-bby", "mi bby",
+     "Eres lo mejor de mi vida. Aunque a veces creas que me río de ti, soy feliz contigo. Agradezco cada momento contigo; amo crecer contigo y compartir esta vida juntos. A veces eres torpe, pero incluso en tus pequeños errores amo los detalles que logras entregarme con tus gestos, tus ruiditos, tu forma de reaccionar, enojarte, sonreír, abrazarme y besarme.\n"
+     "Te amo, y aunque ahora esté escribiendo esto a un cuarto de distancia, espero que sientas lo especial que eres para mí.\n"
+     "Tengamos una feliz Navidad, mi amor."),
 ]
 
 
@@ -55,8 +59,9 @@ def main():
                           f'content="Una piñata de Navidad para {n}"')
         html = reemplazar(html, "<p>Hola, te tengo", f"<p>Hola, {n}, te tengo")
         if mensaje:
+            parrafos = "\n      ".join(f"<p>{escape(p)}</p>" for p in mensaje.split("\n"))
             html = reemplazar(html, "<p>Te mando un abrazo navideño.</p>",
-                              f"<p>{escape(mensaje)}</p>\n      <p>Te mando un abrazo navideño.</p>")
+                              f"{parrafos}\n      <p>Te mando un abrazo navideño.</p>")
         destino = RAIZ / carpeta / "index.html"
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(html, encoding="utf-8")

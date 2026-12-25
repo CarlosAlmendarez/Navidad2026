@@ -24,7 +24,7 @@ function mostrar(paso, golpes) {
   pegar.textContent = TEXTOS_BOTON[golpes];
 }
 
-pegar.addEventListener('click', () => {
+function golpear() {
   const golpes = Number(tarjeta.dataset.golpes);
   if (golpes < TEXTOS_BOTON.length - 1) {
     mostrar('pinata', golpes + 1);
@@ -32,7 +32,11 @@ pegar.addEventListener('click', () => {
   }
   mostrar('rota', golpes);
   abrir.focus({ preventScroll: true });
-});
+}
+
+// Se le pega con el botón o directo a la piñata (clic o toque).
+pegar.addEventListener('click', golpear);
+document.querySelector('.blanco').addEventListener('click', golpear);
 
 abrir.addEventListener('click', () => {
   carta.scrollTop = 0;

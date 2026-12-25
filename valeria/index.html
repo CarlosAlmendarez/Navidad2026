@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Una piñata de Navidad para Valeria</title>
+  <meta name="description" content="Pégale a la piñata: adentro hay una carta de Navidad.">
+  <meta property="og:title" content="Una piñata de Navidad para Valeria">
+  <meta property="og:description" content="Pégale a la piñata: adentro hay una carta.">
+  <meta name="theme-color" content="#152C80">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@600;800&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <!-- data-paso: "pinata" | "rota" | "carta"   data-golpes: 0 a 2 -->
+  <main class="tarjeta" id="tarjeta" data-paso="pinata" data-golpes="0">
+
+    <!-- Patio: se ancla abajo -->
+    <svg class="capa capa-patio" aria-hidden="true" viewBox="0 0 390 844">
+      <rect x="-3000" y="-3000" width="6390" height="3700" fill="#1E3FA6"/>
+      <rect x="-3000" y="-3000" width="6390" height="3300" fill="#152C80"/>
+      <rect x="-3000" y="300" width="6390" height="22" fill="#E2571E"/>
+      <g id="modulo">
+      <g fill="#FFE9A0"><circle cx="40" cy="180" r="2"/><circle cx="94" cy="236" r="2.5"/><circle cx="352" cy="214" r="2.5"/><circle cx="306" cy="166" r="2"/><circle cx="22" cy="262" r="2"/><circle cx="370" cy="270" r="2"/></g>
+      <path d="M0 322q12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0 12 18 24 0V300H0z" fill="#E2571E"/>
+      </g>
+      <g id="portal">
+      <path d="M16 700V440a50 50 0 0 1 100 0v260zM274 700V440a50 50 0 0 1 100 0v260z" fill="#152C80" stroke="#FFD23E" stroke-width="7"/>
+      <g><path d="M44 700l-8-52h60l-8 52zM302 700l-8-52h60l-8 52z" fill="#E2571E"/>
+      <path d="M66 652l-34-30 26 6-16-38 24 26 6-42 10 42 24-22-14 34 26-4-34 28zM324 652l-34-30 26 6-16-38 24 26 6-42 10 42 24-22-14 34 26-4-34 28z" fill="#E3204A"/><path d="M66 650l-26-6 18-10zM80 650l28-4-20-10zM324 650l-26-6 18-10zM338 650l28-4-20-10z" fill="#2FA36B"/><g fill="#FFD23E"><circle cx="70" cy="630" r="6"/><circle cx="80" cy="636" r="5"/><circle cx="328" cy="630" r="6"/><circle cx="338" cy="636" r="5"/></g></g>
+      </g>
+      <use href="#modulo" x="-1170"/>
+      <use href="#modulo" x="-780"/>
+      <use href="#modulo" x="-390"/>
+      <use href="#modulo" x="390"/>
+      <use href="#modulo" x="780"/>
+      <use href="#modulo" x="1170"/>
+      <use href="#portal" x="-1032"/>
+      <use href="#portal" x="-516"/>
+      <use href="#portal" x="516"/>
+      <use href="#portal" x="1032"/>
+      <rect x="-3000" y="700" width="6390" height="600" fill="#F08A24"/>
+      <g id="piso" stroke="#C9661A" stroke-width="3"><path d="M60 700L20 844M140 700L118 844M250 700L272 844M330 700L370 844"/></g>
+      <path d="M-3000 700H3390M-3000 746H3390M-3000 800H3390" stroke="#C9661A" stroke-width="3"/>
+      <use href="#piso" x="-1170"/>
+      <use href="#piso" x="-780"/>
+      <use href="#piso" x="-390"/>
+      <use href="#piso" x="390"/>
+      <use href="#piso" x="780"/>
+      <use href="#piso" x="1170"/>
+    </svg>
+
+    <!-- Papel picado: se ancla arriba -->
+    <svg class="capa capa-papel" aria-hidden="true" viewBox="0 0 390 844">
+      <g id="papel">
+      <path d="M0 26Q195 76 390 26" fill="none" stroke="#FFF4D2" stroke-width="2"/>
+      <g fill-rule="evenodd">
+      <path class="papel" fill="#FF4F93" d="M8 30h66v70l-8-8-8 8-8-8-9 8-8-8-8 8-9-8-8 8zM41 44l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1zM18 40h8v8h-8zM56 40h8v8h-8z"/>
+      <path class="papel" style="--d: -1s" fill="#FFD23E" d="M84 42h66v70l-8-8-8 8-8-8-9 8-8-8-8 8-9-8-8 8zM117 54a14 14 0 1 0 .1 0zM117 62a6 6 0 1 1-.1 0zM92 50h8v8h-8zM134 50h8v8h-8z"/>
+      <path class="papel" style="--d: -2s" fill="#37C6B4" d="M242 42h66v70l-8-8-8 8-8-8-9 8-8-8-8 8-9-8-8 8zM275 54l14 16-14 16-14-16zM250 50h8v8h-8zM292 50h8v8h-8z"/>
+      <path class="papel" style="--d: -1.5s" fill="#FF7A2F" d="M318 30h66v70l-8-8-8 8-8-8-9 8-8-8-8 8-9-8-8 8zM351 44l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1zM326 40h8v8h-8zM368 40h8v8h-8z"/>
+      </g>
+      </g>
+      <use href="#papel" x="-1170"/>
+      <use href="#papel" x="-780"/>
+      <use href="#papel" x="-390"/>
+      <use href="#papel" x="390"/>
+      <use href="#papel" x="780"/>
+      <use href="#papel" x="1170"/>
+    </svg>
+
+    <!-- Paso 1: piñata entera -->
+    <svg class="capa capa-centro entera" role="img" aria-label="Piñata de siete picos con la cara de Santa Claus" viewBox="0 0 390 844">
+      <g class="vaiven"><g class="golpe">
+      <path d="M195 -900V300" stroke="#FFF4D2" stroke-width="4"/>
+      <g transform="translate(195 400) scale(.88) translate(-195 -400)">
+      <g stroke-width="7">
+      <g><path d="M160 336L195 210 230 336Z" fill="#FF4F93"/><path d="M169 304h52M177 276h36M185 248h20" stroke="#FFD23E" stroke-dasharray="4 2"/><path d="M195 212l-14-28M195 212v-32M195 212l14-28" stroke="#FFD23E" stroke-width="5"/></g>
+      <g transform="rotate(51.4 195 400)"><path d="M160 336L195 210 230 336Z" fill="#37C6B4"/><path d="M169 304h52M177 276h36M185 248h20" stroke="#FFF4D2" stroke-dasharray="4 2"/><path d="M195 212l-14-28M195 212v-32M195 212l14-28" stroke="#FF4F93" stroke-width="5"/></g>
+      <g transform="rotate(102.8 195 400)"><path d="M160 336L195 210 230 336Z" fill="#FFD23E"/><path d="M169 304h52M177 276h36M185 248h20" stroke="#E3204A" stroke-dasharray="4 2"/><path d="M195 212l-14-28M195 212v-32M195 212l14-28" stroke="#37C6B4" stroke-width="5"/></g>
+      <g transform="rotate(154.2 195 400)"><path d="M160 336L195 210 230 336Z" fill="#FF7A2F"/><path d="M169 304h52M177 276h36M185 248h20" stroke="#FFF4D2" stroke-dasharray="4 2"/><path d="M195 212l-14-28M195 212v-32M195 212l14-28" stroke="#FFD23E" stroke-width="5"/></g>
+      <g transform="rotate(205.6 195 400)"><path d="M160 336L195 210 230 336Z" fill="#8A4FD0"/><path d="M169 304h52M177 276h36M185 248h20" stroke="#FFD23E" stroke-dasharray="4 2"/><path d="M195 212l-14-28M195 212v-32M195 212l14-28" stroke="#FF7A2F" stroke-width="5"/></g>
+      <g transform="rotate(257 195 400)"><path d="M160 336L195 210 230 336Z" fill="#6CCB4A"/><path d="M169 304h52M177 276h36M185 248h20" stroke="#FFF4D2" stroke-dasharray="4 2"/><path d="M195 212l-14-28M195 212v-32M195 212l14-28" stroke="#8A4FD0" stroke-width="5"/></g>
+      <g transform="rotate(308.4 195 400)"><path d="M160 336L195 210 230 336Z" fill="#FF7A2F"/><path d="M169 304h52M177 276h36M185 248h20" stroke="#FFD23E" stroke-dasharray="4 2"/><path d="M195 212l-14-28M195 212v-32M195 212l14-28" stroke="#6CCB4A" stroke-width="5"/></g>
+      </g>
+      <circle cx="195" cy="400" r="92" fill="#E3204A"/>
+      <circle cx="195" cy="400" r="88" fill="none" stroke="#FF6B86" stroke-width="7" stroke-dasharray="5 3"/>
+      <circle cx="195" cy="404" r="58" fill="#F2B48A"/>
+      <path d="M132 398q-14 96 63 104 77-8 63-104-12 22-34 20-14-14-29-4-15-10-29 4-22 2-34-20z" fill="#FFFBEF"/>
+      <g fill="none" stroke="#D9CFB6" stroke-width="4" stroke-dasharray="6 4"><path d="M138 436q57 40 114 0M144 460q51 34 102 0M162 482q33 18 66 0"/></g>
+      <path d="M178 432q17 16 34 0z" fill="#A61539"/>
+      <path d="M126 372q69-46 138 0l-4 20q-65-38-130 0z" fill="#FFFBEF"/>
+      <circle cx="172" cy="394" r="6" fill="#171A4A"/><circle cx="218" cy="394" r="6" fill="#171A4A"/><circle cx="195" cy="410" r="9" fill="#E8705A"/><circle cx="154" cy="410" r="8" fill="#FF8FA0"/><circle cx="236" cy="410" r="8" fill="#FF8FA0"/>
+      <path class="grieta1" d="M262 336l-22 24 14 12-26 22" fill="none" stroke="#171A4A" stroke-width="5"/>
+      <path class="grieta2" d="M122 450l26-12-6-20 30-8 4 24 22 10M196 308l-8 26 20 10-8 24" fill="none" stroke="#171A4A" stroke-width="5"/>
+      </g></g></g>
+    </svg>
+
+    <section class="controles">
+      <h1>¡Dale, dale, dale!</h1>
+      <button type="button" class="boton boton-pegar" id="pegar" aria-live="polite">Pégale a la piñata</button>
+    </section>
+
+    <!-- Paso 2: piñata rota, dulces y sobre -->
+    <svg class="capa capa-patio rota" aria-hidden="true" viewBox="0 0 390 844">
+      <g class="vuelaA"><path d="M22 742l34-108 44 96z" fill="#37C6B4"/><path d="M34 716l56-6M44 686l34-4" stroke="#FFF4D2" stroke-width="7" stroke-dasharray="4 2"/></g>
+      <g class="vuelaB"><path d="M286 734l66-92 16 104z" fill="#FF4F93"/><path d="M304 716l58 4M324 688l32 4" stroke="#FFD23E" stroke-width="7" stroke-dasharray="4 2"/></g>
+      <g class="cae" style="--d: .1s"><circle cx="92" cy="776" r="26" fill="#FF9A1F"/><path d="M92 752q10-14 22-8-6 12-22 8" fill="#2FA36B"/></g>
+      <g class="cae" style="--d: .3s"><circle cx="296" cy="782" r="26" fill="#FF9A1F"/><path d="M296 758q10-14 22-8-6 12-22 8" fill="#2FA36B"/></g>
+      <g class="cae"><path d="M146 806l30-58q14-20 30-8 14 14-2 26" fill="none" stroke="#FFFBEF" stroke-width="13" stroke-linecap="round"/><path d="M146 806l30-58q14-20 30-8 14 14-2 26" fill="none" stroke="#E3204A" stroke-width="13" stroke-dasharray="9 11"/></g>
+      <g class="cae" style="--d: .4s"><circle cx="242" cy="800" r="15" fill="#FFD23E"/><circle cx="242" cy="786" r="5" fill="#A8571B"/></g>
+      <g class="cae" style="--d: .2s"><circle cx="34" cy="806" r="15" fill="#FFD23E"/><circle cx="34" cy="792" r="5" fill="#A8571B"/></g>
+      <g class="cae" style="--d: .5s"><path d="M226 754l-14-10v24zM258 754l14-10v24z" fill="#37C6B4"/><circle cx="242" cy="754" r="14" fill="#8A4FD0"/></g>
+      <g class="cae" style="--d: .35s"><path d="M340 812l-14-10v24zM372 812l14-10v24z" fill="#FFD23E"/><circle cx="356" cy="812" r="14" fill="#E3204A"/></g>
+      <g class="cae" style="--d: .15s" fill="#D9A05B"><path d="M112 822q-4-14 10-14 8 4 14 0 14 0 12 14-6 12-16 6-14 6-20-6z"/></g>
+    </svg>
+    <svg class="capa capa-centro rota" aria-hidden="true" viewBox="0 0 390 844">
+      <g class="vaiven"><path d="M195 -900V196" stroke="#FFF4D2" stroke-width="4"/><path d="M150 236q0-42 45-42t45 42l-14-8-12 14-16-14-18 16-12-14z" fill="#E3204A"/><path d="M156 218q39-26 78 0" stroke="#FF6B86" stroke-width="6" stroke-dasharray="5 3" fill="none"/></g>
+      <g fill="none" stroke-width="5" stroke-linecap="round"><path d="M50 340l14 10M92 300v16M330 330l-16 8M304 296l-6 14M46 470l12-8M344 480l-12-10" stroke="#FFD23E"/><path d="M70 386l12-4M320 390l-14-4M120 330l8 12M270 340l-8 10" stroke="#FF4F93"/></g>
+    </svg>
+    <div class="capa-centro rota sobre-lugar">
+      <div class="sobre">
+        <svg aria-hidden="true" viewBox="0 0 280 210">
+          <rect width="280" height="210" rx="10" fill="#FFF4D2"/><path d="M0 10L140 116 280 10V6Q280 0 270 0H10Q0 0 0 8Z" fill="#FF7A2F"/><circle cx="140" cy="104" r="22" fill="#E3204A"/><path d="M140 90l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#FFD23E"/>
+        </svg>
+        <button type="button" class="boton" id="abrir">Abrir la carta</button>
+      </div>
+    </div>
+
+    <!-- Paso 3: la carta. Edita aquí tu mensaje -->
+    <article class="carta" aria-labelledby="titulo-carta">
+      <div class="carta-fleco" aria-hidden="true"></div>
+      <h2 id="titulo-carta" tabindex="-1">¡Ya se rompió la piñata!</h2>
+      <p>¡Hola, Valeria! Esto es lo que traía adentro para ti.</p>
+      <p>Un puño de alegría, dos de salud, colación de la buena y muchas ganas de vernos pronto.</p>
+      <p>Gracias por estar en mi año y por cada momento compartido, grande o pequeño. Que esta Navidad te llene de calma, de risas y de gente bonita alrededor, y que nadie se quede sin aguinaldo ni sin abrazo.</p>
+      <p>Estoy muy emocionado de que vivamos juntos. Que nos llevemos increíble y que disfrutemos todas las locuras de la casa.</p>
+      <p>¡Feliz Navidad y feliz 2027!</p>
+      <p class="firma">Carlos</p>
+      <button type="button" class="boton" id="repetir">Colgar otra piñata</button>
+    </article>
+  </main>
+</body>
+</html>

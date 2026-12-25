@@ -1,0 +1,198 @@
+:root {
+  --rosa: #C21560;
+  --noche: #171A4A;
+  --anil: #1E3FA6;
+  --amarillo: #FFD23E;
+  --crema: #FFF9E6;
+
+  /* script.js calcula estos dos valores según la pantalla */
+  --escala: 1;
+  --alto: 844px;
+
+  /* La piñata y el sobre suben o bajan con el alto disponible */
+  --ajuste: calc((var(--alto) - 844px) * .47);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  overflow: hidden;
+  background: #152C80;
+  color: var(--noche);
+  font-family: 'Nunito', system-ui, sans-serif;
+}
+
+/* ---------- Lienzo: 390 px de ancho, escalado a la pantalla ---------- */
+.tarjeta {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 390px;
+  height: var(--alto);
+  margin-left: -195px;
+  transform: scale(var(--escala));
+  transform-origin: 50% 0;
+}
+
+.capa {
+  position: absolute;
+  left: 0;
+  width: 390px;
+  height: 844px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.capa-patio { bottom: 0; }
+.capa-papel { top: 0; }
+.capa-centro { top: var(--ajuste); }
+
+/* ---------- Botones y textos ---------- */
+.boton {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 29px;
+  background: var(--noche);
+  color: #FFFFFF;
+  font: 800 17px 'Nunito', system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.boton:focus-visible { outline: 4px solid var(--amarillo); outline-offset: 3px; }
+
+.controles {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.controles h1 {
+  margin: 0;
+  padding: 12px 18px 14px;
+  border-radius: 14px;
+  background: #FFF4D2;
+  color: var(--rosa);
+  font: 400 27px/1.1 'Chango', 'Arial Black', sans-serif;
+}
+
+.boton-pegar { min-width: 260px; min-height: 58px; font-size: 20px; }
+
+/* ---------- Sobre ---------- */
+.sobre-lugar { position: absolute; left: 0; width: 390px; height: 0; }
+.sobre { position: absolute; left: 55px; top: 330px; width: 280px; height: 210px; }
+.sobre svg { display: block; width: 100%; height: 100%; }
+.sobre .boton {
+  position: absolute;
+  left: 50px;
+  right: 50px;
+  bottom: 18px;
+  background: var(--rosa);
+  font-size: 19px;
+}
+
+/* ---------- Carta ---------- */
+.carta {
+  position: absolute;
+  top: 88px;
+  left: 22px;
+  right: 22px;
+  max-height: calc(var(--alto) - 104px);
+  overflow-y: auto;
+  padding: 0 26px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-radius: 0 0 16px 16px;
+  background: var(--crema);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.45;
+  transform: translateY(calc(var(--alto) + 40px));
+  visibility: hidden;
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1), visibility 0s .8s;
+}
+
+.carta > * { flex-shrink: 0; }
+.carta p { margin: 0; }
+
+.carta h2 {
+  margin: 0;
+  color: var(--rosa);
+  font: 400 27px/1.15 'Chango', 'Arial Black', sans-serif;
+  outline: 0;
+}
+
+.carta .firma { color: var(--anil); font: 400 25px/1.45 'Chango', 'Arial Black', sans-serif; }
+.carta .boton { align-self: flex-start; }
+
+.carta-fleco {
+  height: 34px;
+  margin: 0 -26px 6px;
+  background: repeating-linear-gradient(90deg,
+    #E3204A 0 22px, #FFD23E 22px 44px, #37C6B4 44px 66px, #FF4F93 66px 88px);
+}
+
+/* ---------- Qué se ve en cada paso ---------- */
+.rota { visibility: hidden; }
+.tarjeta:not([data-paso="pinata"]) .rota { visibility: visible; }
+.tarjeta:not([data-paso="pinata"]) :is(.entera, .controles) { visibility: hidden; }
+
+.tarjeta[data-paso="carta"] .carta {
+  transform: none;
+  visibility: visible;
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1);
+}
+/* El botón del sobre queda detrás de la carta: fuera del teclado */
+.tarjeta[data-paso="carta"] .sobre-lugar { visibility: hidden; transition: visibility 0s .8s; }
+
+.grieta1, .grieta2 { opacity: 0; }
+.tarjeta:is([data-golpes="1"], [data-golpes="2"]) .grieta1,
+.tarjeta[data-golpes="2"] .grieta2 { opacity: 1; }
+
+/* ---------- Animaciones ---------- */
+.vaiven { transform-origin: 195px -200px; animation: vaiven 3.4s ease-in-out infinite alternate; }
+.golpe { transform-origin: 195px 40px; }
+.papel {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: papel 3s ease-in-out var(--d, 0s) infinite alternate;
+}
+
+[data-golpes="1"] .golpe { animation: golpe-derecha .7s ease-out; }
+[data-golpes="2"] .golpe { animation: golpe-izquierda .7s ease-out; }
+
+[data-paso="rota"] .cae { animation: cae 1.3s cubic-bezier(.4, 0, .7, 1) var(--d, 0s) both; }
+[data-paso="rota"] .vuelaA { animation: vuela-a 1.2s cubic-bezier(.3, 0, .5, 1); }
+[data-paso="rota"] .vuelaB { animation: vuela-b 1.2s cubic-bezier(.3, 0, .5, 1); }
+[data-paso="rota"] .sobre { animation: sobre 1.6s cubic-bezier(.3, 1.3, .5, 1); }
+
+@keyframes vaiven { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+@keyframes papel { from { transform: skewX(-3deg); } to { transform: skewX(3deg); } }
+@keyframes golpe-derecha { 25% { transform: rotate(17deg); } 60% { transform: rotate(-9deg); } }
+@keyframes golpe-izquierda { 25% { transform: rotate(-20deg); } 60% { transform: rotate(11deg); } }
+@keyframes cae {
+  0% { transform: translateY(-440px) rotate(-200deg); }
+  70% { transform: none; }
+  84% { transform: translateY(-24px) rotate(14deg); }
+  100% { transform: none; }
+}
+@keyframes vuela-a { from { transform: translate(110px, -330px) rotate(50deg); } }
+@keyframes vuela-b { from { transform: translate(-110px, -330px) rotate(-50deg); } }
+@keyframes sobre { from { transform: scale(.1) rotate(-30deg); } }
+
+.cae, .vuelaA, .vuelaB { transform-box: fill-box; transform-origin: 50% 50%; }
+
+/* Respeta "Reducir movimiento" del sistema */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
